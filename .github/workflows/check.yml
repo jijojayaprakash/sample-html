@@ -1,0 +1,9 @@
+name: Check
+on: pull_request
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sleep 90
+      - run: grep -q "<title>" tests.html
