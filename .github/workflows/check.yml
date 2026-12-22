@@ -5,5 +5,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: sleep 90
+      - run: exit 1
       - run: grep -q "<title>" tests.html
