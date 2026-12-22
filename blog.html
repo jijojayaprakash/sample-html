@@ -43,6 +43,11 @@ main {
   margin: 0 0 8px;
   font-size: 1.2em;
 }
+footer {
+  padding: 10px;
+  text-align: center;
+  border-top: 1px solid #ccc;
+}
 </style>
 </head>
 <body>
@@ -79,6 +84,13 @@ main {
   </article>
 </section>
 </main>
+
+<footer>
+<p>&copy; <span id="year"></span></p>
+</footer>
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
 
 </body>
 </html>
