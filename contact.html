@@ -1,0 +1,51 @@
+<!-- Contact page: shows how to get in touch by email, under a header, with a footer. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact</title>
+<style>
+body {
+  font-family: sans-serif;
+  margin: 0;
+}
+header {
+  background-color: red;
+  color: black;
+  padding: 10px;
+}
+footer {
+  background-color: red;
+  color: black;
+  padding: 10px;
+}
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 10px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Contact</h1>
+</header>
+
+<main>
+<section id="contact">
+  <p>Have a question or feedback? Get in touch.</p>
+  <p>Email: <a href="mailto:contact@example.com">contact@example.com</a></p>
+</section>
+</main>
+
+<footer>
+<p>&copy; <span id="year"></span> Contact</p>
+</footer>
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
