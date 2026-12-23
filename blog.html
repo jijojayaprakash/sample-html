@@ -87,8 +87,11 @@ main {
 </main>
 
 <footer>
-<p>&copy; Blog</p>
+<p>&copy; <span id="year"></span> Blog</p>
 </footer>
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
 
 </body>
 </html>
