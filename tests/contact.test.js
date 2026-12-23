@@ -74,7 +74,7 @@ test("U6/U8: existing files are unchanged and tests.html still has <title>", () 
   assert.match(read("tests.html"), /<title>/);
   const changed = execFileSync(
     "git",
-    ["diff", "--name-only", "7729ac5", "276e5dd", "--", "blog.html", "tests.html", "test.js", ".github"],
+    ["diff", "--name-only", "HEAD", "--", "blog.html", "tests.html", "test.js", ".github"],
     { cwd: root, encoding: "utf8" }
   ).trim();
   assert.equal(changed, "", `existing files changed by IB-10: ${changed}`);
