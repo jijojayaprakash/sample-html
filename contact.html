@@ -1,0 +1,109 @@
+<!-- Contact page: a form that requires a name and a valid email address. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact</title>
+<style>
+body {
+  font-family: sans-serif;
+  margin: 0;
+}
+header {
+  background-color: red;
+  color: black;
+  padding: 10px;
+}
+footer {
+  background-color: red;
+  color: black;
+  padding: 10px;
+}
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 10px;
+}
+form {
+  max-width: 480px;
+}
+label {
+  display: block;
+  margin: 12px 0 4px;
+}
+input, textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 6px;
+  font: inherit;
+}
+button {
+  margin-top: 12px;
+  padding: 8px 16px;
+  font: inherit;
+}
+.error {
+  color: #b00020;
+  min-height: 1.2em;
+  margin: 4px 0 0;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Contact</h1>
+</header>
+
+<main>
+<form id="contact-form" novalidate>
+  <label for="name">Name (required)</label>
+  <input type="text" id="name" name="name" required autocomplete="name">
+  <p class="error" id="name-error" role="alert"></p>
+
+  <label for="email">Email (required)</label>
+  <input type="email" id="email" name="email" required autocomplete="email">
+  <p class="error" id="email-error" role="alert"></p>
+
+  <label for="message">Message</label>
+  <textarea id="message" name="message" rows="5"></textarea>
+
+  <button type="submit">Send</button>
+  <p id="status" role="status"></p>
+</form>
+</main>
+
+<footer>
+<p>&copy; <span id="year"></span> Contact</p>
+</footer>
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+var form = document.getElementById("contact-form");
+var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+form.addEventListener("submit", function (event) {
+  event.preventDefault();
+  var name = form.elements["name"].value.trim();
+  var email = form.elements["email"].value.trim();
+  var nameError = name ? "" : "Please enter your name.";
+  var emailError = "";
+  if (!email) {
+    emailError = "Please enter your email address.";
+  } else if (!emailPattern.test(email)) {
+    emailError = "Please enter a valid email address.";
+  }
+  document.getElementById("name-error").textContent = nameError;
+  document.getElementById("email-error").textContent = emailError;
+  var status = document.getElementById("status");
+  if (nameError || emailError) {
+    status.textContent = "";
+    return;
+  }
+  status.textContent = "Thank you, " + name + ". Your message is ready to send.";
+});
+</script>
+
+</body>
+</html>
