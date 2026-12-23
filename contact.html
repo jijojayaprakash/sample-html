@@ -1,0 +1,82 @@
+<!-- Contact page: shows the contact email and a contact form, with a header and footer. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact</title>
+<style>
+body {
+  font-family: sans-serif;
+  margin: 0;
+}
+header {
+  background-color: red;
+  color: black;
+  padding: 10px;
+}
+footer {
+  background-color: red;
+  color: black;
+  padding: 10px;
+}
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 10px;
+}
+.contact-form label {
+  display: block;
+  margin-bottom: 4px;
+}
+.contact-form input,
+.contact-form textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 8px;
+  margin-bottom: 10px;
+  font-family: inherit;
+  font-size: 1em;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Contact</h1>
+</header>
+
+<main>
+<p>Have a question? Get in touch using the details or the form below.</p>
+
+<section class="contact-details">
+  <h2>Contact details</h2>
+  <p>Email: <a href="mailto:contact@example.com">contact@example.com</a></p>
+</section>
+
+<form class="contact-form" action="mailto:contact@example.com" method="post" enctype="text/plain">
+  <label for="name">Name</label>
+  <input id="name" name="name" type="text" required>
+
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" required>
+
+  <label for="message">Message</label>
+  <textarea id="message" name="message" rows="6" required></textarea>
+
+  <button type="submit">Send</button>
+</form>
+</main>
+
+<footer>
+<p>&copy; <span id="year"></span> Contact</p>
+</footer>
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
