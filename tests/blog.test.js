@@ -38,6 +38,10 @@ test("IB-13: year script makes the footer read '© 2026 Shipline' in 2026", () =
   assert.equal(`© ${span.textContent} Shipline`, "© 2026 Shipline");
 });
 
+test("IB-13: footer text is centered without changing the shared footer rule", () => {
+  assert.equal(cssRule(blog, "footer p"), "text-align: center;");
+});
+
 test("IB-13: the rest of the page is unchanged", () => {
   assert.match(blog, /<title>Blog<\/title>/);
   assert.match(blog, /<header>\s*<h1>Blog<\/h1>\s*<\/header>/);
