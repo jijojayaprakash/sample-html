@@ -49,12 +49,30 @@ main {
   margin: 0 0 8px;
   font-size: 1.2em;
 }
+header.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.subscribe-button {
+  background-color: #16a34a;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: bold;
+}
+.subscribe-button:hover,
+.subscribe-button:focus {
+  background-color: #15803d;
+}
 </style>
 </head>
 <body>
 
-<header>
+<header class="site-header">
 <h1>Blog</h1>
+<a class="subscribe-button" href="https://example.com/subscribe">Subscribe</a>
 </header>
 
 <main>
