@@ -46,7 +46,11 @@ test("IB-13: the rest of the page is unchanged", () => {
   assert.match(blog, /<title>Blog<\/title>/);
   assert.match(blog, /<header>\s*<h1>Blog<\/h1>\s*<\/header>/);
   assert.equal((blog.match(/<article class="post">/g) || []).length, 3);
-  for (const selector of ["header", "footer"]) {
-    assert.equal(cssRule(blog, selector), "background-color: red; color: black; padding: 10px;");
-  }
+  assert.equal(cssRule(blog, "header"), "background-color: skyblue; color: black; padding: 10px;");
+  assert.equal(cssRule(blog, "footer"), "background-color: red; color: black; padding: 10px;");
+});
+
+test("IB-14: header background is sky blue", () => {
+  assert.equal(cssRule(blog, "header"), "background-color: skyblue; color: black; padding: 10px;");
+  assert.match(blog, /<header>\s*<h1>Blog<\/h1>\s*<\/header>/);
 });
