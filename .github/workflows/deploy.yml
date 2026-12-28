@@ -1,0 +1,36 @@
+# A pretend deploy for testing Shipline's step 30: it only says what it would deploy.
+# Shipline starts it once for each environment, through workflow_dispatch.
+name: Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The version to deploy
+        required: true
+      environment:
+        description: Where to deploy it
+        required: true
+      fail:
+        description: yes makes this deploy fail (to test trying again)
+        required: false
+        default: 'no'
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    steps:
+      - name: Deploy
+        env:
+          VERSION: ${{ inputs.version }}
+          TARGET: ${{ inputs.environment }}
+        run: echo "Deploying $VERSION to $TARGET"
+      - name: Fail on purpose
+        if: inputs.fail == 'yes'
+        run: |
+          echo "Failing on purpose (fail = yes)"
+          exit 1
