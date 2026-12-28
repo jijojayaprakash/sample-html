@@ -46,19 +46,19 @@ test("IB-13: the rest of the page is unchanged", () => {
   assert.match(blog, /<title>Blog<\/title>/);
   assert.match(blog, /<header>\s*<h1>Blog<\/h1>\s*<\/header>/);
   assert.equal((blog.match(/<article class="post">/g) || []).length, 3);
-  assert.equal(cssRule(blog, "header"), "background-color: white; color: black; padding: 10px;");
+  assert.equal(cssRule(blog, "header"), "background-color: red; color: black; padding: 10px;");
   assert.equal(cssRule(blog, "footer"), "background-color: red; color: black; padding: 10px;");
 });
 
-test("IB-15: header background is white", () => {
-  assert.equal(cssRule(blog, "header"), "background-color: white; color: black; padding: 10px;");
+test("IB-16: header background is red", () => {
+  assert.equal(cssRule(blog, "header"), "background-color: red; color: black; padding: 10px;");
   assert.doesNotMatch(blog, /skyblue/);
   assert.match(blog, /<header>\s*<h1>Blog<\/h1>\s*<\/header>/);
 });
 
 // WCAG relative luminance and contrast ratio for the named colours used in the header.
 function luminance(name) {
-  const rgb = { white: [255, 255, 255], black: [0, 0, 0] }[name];
+  const rgb = { white: [255, 255, 255], black: [0, 0, 0], red: [255, 0, 0] }[name];
   assert.ok(rgb, `colour "${name}" not handled by the contrast check`);
   const [r, g, b] = rgb.map((c) => {
     const s = c / 255;
@@ -66,6 +66,24 @@ function luminance(name) {
   });
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
+
+test("IB-16: black text on the red header and footer is at least 4.5:1 (WCAG AA)", () => {
+  const [hi, lo] = [luminance("black"), luminance("red")].sort((a, b) => b - a);
+  const ratio = (hi + 0.05) / (lo + 0.05);
+  assert.ok(ratio >= 4.5, `black on red contrast ${ratio.toFixed(2)}:1 is below 4.5:1`);
+  assert.match(cssRule(blog, "footer"), /color: black;/);
+  assert.match(cssRule(blog, "footer"), /background-color: red;/);
+});
+
+test("IB-16: tests.html, test.js and .github/ are unchanged since IB-15", () => {
+  const { execFileSync } = require("node:child_process");
+  const changed = execFileSync(
+    "git",
+    ["diff", "--name-only", "HEAD~1", "HEAD", "--", "tests.html", "test.js", ".github"],
+    { cwd: root, encoding: "utf8" }
+  ).trim();
+  assert.equal(changed, "", `files changed by IB-16: ${changed}`);
+});
 
 test("IB-15/U6: header text has at least 4.5:1 contrast (WCAG AA)", () => {
   const rule = cssRule(blog, "header");
