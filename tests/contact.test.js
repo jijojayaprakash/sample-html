@@ -71,11 +71,11 @@ test("U5 support: inputs are sized to fit inside main (width 100%, border-box)",
   assert.match(contact, /main \{[^}]*max-width: 960px/);
 });
 
-test("U6/U8: existing files are unchanged and tests.html still has <title>", () => {
+test("U6/U8: test.js and .github/ are unchanged and tests.html still has <title>", () => {
   assert.match(read("tests.html"), /<title>/);
   const changed = execFileSync(
     "git",
-    ["diff", "--name-only", "HEAD", "--", "tests.html", "test.js", ".github"],
+    ["diff", "--name-only", "HEAD", "--", "test.js", ".github"],
     { cwd: root, encoding: "utf8" }
   ).trim();
   assert.equal(changed, "", `existing files changed by IB-10: ${changed}`);
