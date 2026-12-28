@@ -46,11 +46,32 @@ test("IB-13: the rest of the page is unchanged", () => {
   assert.match(blog, /<title>Blog<\/title>/);
   assert.match(blog, /<header>\s*<h1>Blog<\/h1>\s*<\/header>/);
   assert.equal((blog.match(/<article class="post">/g) || []).length, 3);
-  assert.equal(cssRule(blog, "header"), "background-color: skyblue; color: black; padding: 10px;");
+  assert.equal(cssRule(blog, "header"), "background-color: white; color: black; padding: 10px;");
   assert.equal(cssRule(blog, "footer"), "background-color: red; color: black; padding: 10px;");
 });
 
-test("IB-14: header background is sky blue", () => {
-  assert.equal(cssRule(blog, "header"), "background-color: skyblue; color: black; padding: 10px;");
+test("IB-15: header background is white", () => {
+  assert.equal(cssRule(blog, "header"), "background-color: white; color: black; padding: 10px;");
+  assert.doesNotMatch(blog, /skyblue/);
   assert.match(blog, /<header>\s*<h1>Blog<\/h1>\s*<\/header>/);
+});
+
+// WCAG relative luminance and contrast ratio for the named colours used in the header.
+function luminance(name) {
+  const rgb = { white: [255, 255, 255], black: [0, 0, 0] }[name];
+  assert.ok(rgb, `colour "${name}" not handled by the contrast check`);
+  const [r, g, b] = rgb.map((c) => {
+    const s = c / 255;
+    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+test("IB-15/U6: header text has at least 4.5:1 contrast (WCAG AA)", () => {
+  const rule = cssRule(blog, "header");
+  const fg = rule.match(/(?:^| )color: (\w+);/)[1];
+  const bg = rule.match(/background-color: (\w+);/)[1];
+  const [hi, lo] = [luminance(fg), luminance(bg)].sort((a, b) => b - a);
+  const ratio = (hi + 0.05) / (lo + 0.05);
+  assert.ok(ratio >= 4.5, `header contrast ${ratio.toFixed(2)}:1 is below 4.5:1`);
 });
