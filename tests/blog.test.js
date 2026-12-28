@@ -46,13 +46,13 @@ test("IB-13: the rest of the page is unchanged", () => {
   assert.match(blog, /<title>Blog<\/title>/);
   assert.match(blog, /<header>\s*<h1>Blog<\/h1>\s*<\/header>/);
   assert.equal((blog.match(/<article class="post">/g) || []).length, 3);
-  assert.equal(cssRule(blog, "header"), "background-color: yellow; color: black; padding: 10px;");
+  assert.equal(cssRule(blog, "header"), "background-color: skyblue; color: black; padding: 10px;");
   assert.equal(cssRule(blog, "footer"), "background-color: red; color: black; padding: 10px;");
 });
 
-test("IB-17: header background is yellow", () => {
-  assert.equal(cssRule(blog, "header"), "background-color: yellow; color: black; padding: 10px;");
-  assert.doesNotMatch(blog, /skyblue/);
+test("SHIP-16: header background is sky blue", () => {
+  assert.equal(cssRule(blog, "header"), "background-color: skyblue; color: black; padding: 10px;");
+  assert.doesNotMatch(blog, /background-color: yellow/);
   assert.match(blog, /<header>\s*<h1>Blog<\/h1>\s*<\/header>/);
 });
 
@@ -64,7 +64,7 @@ test("IB-17: footer stays red and differs from the header only in background col
 
 // WCAG relative luminance and contrast ratio for the named colours used in the header.
 function luminance(name) {
-  const rgb = { white: [255, 255, 255], black: [0, 0, 0], red: [255, 0, 0], yellow: [255, 255, 0] }[name];
+  const rgb = { white: [255, 255, 255], black: [0, 0, 0], red: [255, 0, 0], yellow: [255, 255, 0], skyblue: [135, 206, 235] }[name];
   assert.ok(rgb, `colour "${name}" not handled by the contrast check`);
   const [r, g, b] = rgb.map((c) => {
     const s = c / 255;
