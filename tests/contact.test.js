@@ -57,7 +57,8 @@ test("U4: header and footer CSS match blog.html and footer shows current year", 
   for (const selector of ["header", "footer"]) {
     assert.equal(cssRule(contact, selector), cssRule(blog, selector), `${selector} CSS differs from blog.html`);
   }
-  assert.equal(cssRule(contact, "header"), "background-color: red; color: black; padding: 10px;");
+  assert.equal(cssRule(contact, "header"), "background-color: skyblue; color: black; padding: 10px;");
+  assert.equal(cssRule(contact, "footer"), "background-color: red; color: black; padding: 10px;");
   assert.match(contact, /<footer>[\s\S]*<span id="year"><\/span>[\s\S]*<\/footer>/);
   assert.match(contact, /getElementById\("year"\)\.textContent = new Date\(\)\.getFullYear\(\);/);
 });
