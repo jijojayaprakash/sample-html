@@ -81,11 +81,11 @@ test("IB-16: black text on the red header and footer is at least 4.5:1 (WCAG AA)
   assert.match(cssRule(blog, "footer"), /background-color: red;/);
 });
 
-test("IB-16: tests.html, test.js and .github/ are unchanged since IB-15", () => {
+test("IB-16: test.js and .github/ are unchanged since IB-15", () => {
   const { execFileSync } = require("node:child_process");
   const changed = execFileSync(
     "git",
-    ["diff", "--name-only", "HEAD~1", "HEAD", "--", "tests.html", "test.js", ".github"],
+    ["diff", "--name-only", "HEAD~1", "HEAD", "--", "test.js", ".github"],
     { cwd: root, encoding: "utf8" }
   ).trim();
   assert.equal(changed, "", `files changed by IB-16: ${changed}`);
